@@ -95,11 +95,3 @@ body {
   color: #ff4d4f;
   font-size: 0.9rem;
 }
-
-<nav className="navbar">
-  <h2> Movie App</h2>
-
-  {isLoggedIn && (
-    <button onClick={onLogout}>Logout</button>
-  )}
-</nav>
