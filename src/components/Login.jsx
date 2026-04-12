@@ -1,52 +1,47 @@
 import { useState } from "react";
 import { login } from "../services/loginService";
+import "../styles/Login.css";
 
-function Login({ onLogin }) {
+function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleLogin = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-
     try {
-      setLoading(true);
+      await login(username, password);
       setError("");
-
-      const token = await login(username, password);
-
-      localStorage.setItem("token", token);
-      onLogin();
-
+      // redirect logic here later
     } catch (err) {
       setError("Invalid credentials");
-    } finally {
-      setLoading(false);
     }
   };
 
   return (
-    <form onSubmit={handleLogin}>
-      <input
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        placeholder="username"
-      />
+    <div className="container">
+      <form className="card" onSubmit={onSubmit}>
+        <div className="title">Movie Reservation</div>
 
-      <input
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="password"
-      />
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
 
-      <button type="submit" disabled={loading}>
-        {loading ? "Logging in..." : "Login"}
-      </button>
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-      {error && <p>{error}</p>}
-    </form>
+        <button type="submit">Login</button>
+
+        {error && <div className="error">{error}</div>}
+      </form>
+    </div>
   );
 }
 
