@@ -1,0 +1,105 @@
+body {
+  margin: 0;
+  background-color: #141414;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.title {
+  padding: 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* HOVER EFFECT */
+.card:hover {
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f0f0f;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2rem;
+  background: #1c1c1c;
+  border-radius: 12px;
+  width: 300px;
+}
+
+.login-form input {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+}
+
+.login-form button {
+  padding: 10px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  opacity: 0.9;
+}
+
+.error {
+  color: #ff4d4f;
+  font-size: 0.9rem;
+}
+
+<nav className="navbar">
+  <h2> Movie App</h2>
+
+  {isLoggedIn && (
+    <button onClick={onLogout}>Logout</button>
+  )}
+</nav>
